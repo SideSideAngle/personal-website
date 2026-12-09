@@ -1,0 +1,99 @@
+/* ------------------------------------------------------------------
+   Plates laid over the atlas: the sky blurs, and a framed sheet with the
+   same double rule as the chart's border holds one section.
+   Every plate is the same size, so the page-turning links never move.
+------------------------------------------------------------------- */
+.plates {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--fg);
+  background: rgb(3 4 8 / .22); -webkit-backdrop-filter: blur(4px) brightness(1.25); backdrop-filter: blur(4px) brightness(1.25);
+  opacity: 0; transition: opacity .3s;
+}
+.plates[open] { display: grid; place-items: center; }
+.plates.in { opacity: 1; }
+.plates::backdrop { background: transparent; }
+
+.frame {
+  position: relative; display: flex; flex-direction: column; padding: 7px;
+  width: min(50rem, 100vw - 5rem); height: min(46rem, 100dvh - 4rem);
+  background: rgb(5 6 10 / .95); border: 1px solid rgb(190 205 235 / .24);
+  transform: translateY(14px); transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.plates.in .frame { transform: none; }
+.frame::before { content: ''; position: absolute; inset: 6px; border: 1px solid rgb(190 205 235 / .11); pointer-events: none; }
+
+.close {
+  position: absolute; top: 14px; right: 14px; z-index: 2; width: 2.6rem; height: 2.6rem;
+  background: none; border: 0; cursor: pointer; color: var(--dim); font: 300 1.7rem/1 var(--sans); transition: color .3s;
+}
+.close:hover { color: var(--fg); }
+
+.sheet { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 3rem clamp(1.1rem, 6vw, 4rem) 2.5rem; outline: none;
+  scrollbar-width: thin; scrollbar-color: rgb(190 205 235 / .2) transparent; }
+.sheet[hidden] { display: none; }
+.sheet .prose h1 { font-size: clamp(2rem, 4vw, 2.7rem); }
+.sheet .prose p:last-child { margin-bottom: 0; }
+
+.turn { display: flex; justify-content: space-between; gap: 1rem; margin: 0 1.2rem; padding: 1rem 0 .9rem;
+  border-top: 1px solid rgb(190 205 235 / .12); font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; }
+.turn a { color: var(--dim); transition: color .3s; padding: .2rem 0; }
+.turn a:hover { color: var(--fg); }
+.turn .next { margin-left: auto; text-align: right; }
+
+/* ---- about -------------------------------------------------------- */
+.glance { margin: 1.4rem 0 0; padding: 1.1rem 0; border-top: 1px solid rgb(190 205 235 / .14); border-bottom: 1px solid rgb(190 205 235 / .14); }
+.sheet .prose .glance p { margin: 0; font-size: 1.08rem; line-height: 1.6; }
+.sheet .prose .glance .who { color: var(--fg); }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
+.sheet .prose .glance .links { margin-top: .8rem; }
+.sheet .prose .links.end { margin-top: 2rem; }
+.links a { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--sans); font-size: .8rem; color: var(--dim); transition: color .3s; }
+.links a:hover { color: var(--accent); }
+.links svg { width: .9rem; height: .9rem; fill: currentColor; }
+.sheet .prose .part { margin: 2.4rem 0 1rem; font-family: var(--sans); font-weight: 400; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+
+/* ---- experience ----------------------------------------------------- */
+.role { padding: 1.5rem 0; border-top: 1px solid rgb(190 205 235 / .14); }
+.role h2 { margin: 0 0 .3rem; font-family: var(--serif); font-weight: 300; font-size: 1.45rem; line-height: 1.25; }
+.sheet .prose .where { margin: 0 0 .9rem; font-family: var(--sans); font-size: .82rem; letter-spacing: .02em; line-height: 1.5; color: var(--dim); }
+.role ul { margin: 0; padding-left: 1.1rem; }
+.role li { margin: 0 0 .6rem; font-family: var(--serif); font-size: 1.04rem; line-height: 1.6; color: #cfcdc8; }
+.role li::marker { color: var(--dim); }
+.role .where:last-child { margin-bottom: 0; }
+.more { display: inline-block; margin-top: 1.8rem; font-family: var(--serif); font-style: italic; font-size: 1.15rem; border-bottom: 1px solid rgb(var(--accent-rgb) / .5); }
+.more:hover { color: var(--accent); }
+
+/* ---- projects ----------------------------------------------------- */
+.project { display: grid; grid-template-columns: 12rem 1fr; gap: 1.4rem; padding: 1.5rem 0; border-top: 1px solid rgb(190 205 235 / .14); }
+.project .ph { aspect-ratio: 16/10; width: 100%; }
+.project h2 { font-family: var(--serif); font-weight: 300; font-size: 1.45rem; margin: 0 0 .35rem; line-height: 1.25; }
+.sheet .prose .project p { font-size: 1.02rem; line-height: 1.6; margin-bottom: .6rem; }
+.stack { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+.stack li { border: 1px solid rgb(190 205 235 / .2); border-radius: 2rem; padding: .1rem .65rem; font-size: .7rem; color: var(--dim); }
+.project a { font-size: .8rem; color: var(--accent); }
+
+/* ---- curiosities -------------------------------------------------- */
+.facts { list-style: none; padding: 0; }
+.facts li { position: relative; padding: .75rem 0 .75rem 2rem; font-family: var(--serif); font-size: 1.18rem; line-height: 1.55; color: #cfcdc8; }
+.facts li::before { content: ''; position: absolute; left: .25rem; top: 1.45rem; width: 5px; height: 5px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 8px 2px rgb(var(--accent-rgb) / .55); }
+
+/* ---- résumé quick look --------------------------------------------- */
+.reader { width: min(56rem, 100vw - 3rem); height: calc(100dvh - 3rem); max-width: none; max-height: none; margin: auto; padding: 0;
+  background: rgb(5 6 10 / .97); border: 1px solid rgb(190 205 235 / .24); color: var(--fg); }
+.reader::backdrop { background: rgb(3 4 8 / .65); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.reader-frame { display: flex; flex-direction: column; height: 100%; padding: 7px; }
+.reader-bar { display: flex; align-items: center; gap: 1.4rem; padding: .3rem .4rem .5rem .9rem; }
+.reader-bar .eyebrow { margin-right: auto; }
+.reader-bar a { font-size: .8rem; color: var(--dim); transition: color .3s; }
+.reader-bar a:hover { color: var(--fg); }
+.reader-bar button { width: 2.2rem; height: 2.2rem; background: none; border: 0; cursor: pointer; color: var(--dim); font: 300 1.7rem/1 var(--sans); }
+.reader-bar button:hover { color: var(--fg); }
+.reader iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #fff; }
+
+/* ---- phones: the plate fills the screen --------------------------- */
+@media (max-width: 640px) {
+  .frame { width: calc(100% - 1rem); height: calc(100dvh - 1rem); }
+  .project { grid-template-columns: 1fr; gap: .9rem; }
+  .turn .word { display: none; }
+  .turn { margin: 0 .8rem; font-size: .6rem; letter-spacing: .14em; }
+}

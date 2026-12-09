@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- The picture shown when a link to the site is shared (1200 x 630).
+     Made by tools/render-images.js, which saves it as preview.jpg in the project folder. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #05060a; }
+  canvas { display: block; width: 1200px; height: 630px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<script src="../stars.js"></script>
+<script>
+(async function () {
+  await document.fonts.load('300 120px Newsreader');
+  await document.fonts.load('italic 300 22px Newsreader');
+  await document.fonts.load('400 12px Inter');
+  const c = document.getElementById('c'), x = c.getContext('2d');
+  const W = 1200, H = 630, cx = W / 2, cy = H / 2 + 6, k = 6.1, ICE = '159,208,255';
+  const rot = Math.PI / 2 + 3.4 * Math.PI / 12;            // the sky turned so Cassiopeia and the Dipper sit well
+  const rad = h => h * Math.PI / 12;
+  const P = (ra, dec) => { const a = rot - rad(ra), r = (90 - dec) * k; return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
+  const D = window.STAR_DATA;
+
+  // backdrop, as on the site
+  let g = x.createRadialGradient(W * .78, H * .18, 0, W * .78, H * .18, 620);
+  g.addColorStop(0, `rgba(${ICE},.07)`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = '#05060a'; x.fillRect(0, 0, W, H); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  g = x.createRadialGradient(W * .12, H * .85, 0, W * .12, H * .85, 640);
+  g.addColorStop(0, 'rgba(70,100,200,.09)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+  // grid
+  x.lineWidth = 1; x.strokeStyle = 'rgba(190,205,235,.09)';
+  for (const d of [80, 60, 40, 20, 0]) { x.beginPath(); x.arc(cx, cy, (90 - d) * k, 0, 6.2832); x.stroke(); }
+  for (let h = 0; h < 24; h++) { const a = P(h, 62), b = P(h, -15); x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke(); }
+  x.strokeStyle = 'rgba(190,205,235,.2)';
+  x.beginPath(); x.arc(cx, cy, 105 * k, 0, 6.2832); x.stroke();
+
+  // constellations, then stars (a little larger than on the site, for small thumbnails)
+  x.strokeStyle = `rgba(${ICE},.22)`; x.beginPath();
+  for (const [, lines] of D.figures) for (const [i, j] of lines) { x.moveTo(...P(...D.stars[i])); x.lineTo(...P(...D.stars[j])); }
+  x.stroke();
+  for (const [ra, dec, mag, bv] of D.stars) {
+    const [px, py] = P(ra, dec);
+    if (px < -8 || px > W + 8 || py < -8 || py > H + 8) continue;
+    const r = Math.max(.7, 2.9 - mag * .45), a = Math.min(1, Math.max(.28, .95 - mag * .12));
+    x.fillStyle = `rgba(${bv < 0 ? '196,218,255' : bv > 1 ? '255,224,194' : '236,241,252'},${a})`;
+    x.beginPath(); x.arc(px, py, r, 0, 6.2832); x.fill();
+    if (mag < 1.6) { x.strokeStyle = `rgba(${ICE},.55)`; x.beginPath(); x.arc(px, py, r + 4.5, 0, 6.2832); x.stroke(); }
+  }
+
+  // a shooting star, well clear of the name
+  const sx = 150, sy = 118, ex = 520, ey = 214, len = Math.hypot(ex - sx, ey - sy);
+  g = x.createLinearGradient(ex, ey, sx, sy);
+  g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  x.strokeStyle = g; x.lineWidth = 2; x.lineCap = 'round'; x.beginPath(); x.moveTo(ex, ey); x.lineTo(sx, sy); x.stroke();
+  x.fillStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.arc(ex, ey, 7, 0, 6.2832); x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); x.arc(ex, ey, 2.2, 0, 6.2832); x.fill();
+
+  // clear sky behind the name
+  x.save(); x.globalCompositeOperation = 'destination-out';
+  x.translate(cx, cy - 6); x.scale(430, 120);
+  g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+  g.addColorStop(0, 'rgba(0,0,0,.94)'); g.addColorStop(.66, 'rgba(0,0,0,.88)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+
+  // clear sky behind the two captions as well
+  for (const [px, py, rx, ry] of [[cx, 68, 110, 26], [cx, H - 70, 290, 30]]) {
+    x.save(); x.globalCompositeOperation = 'destination-out';
+    x.translate(px, py); x.scale(rx, ry);
+    g = x.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, 'rgba(0,0,0,.92)'); g.addColorStop(.66, 'rgba(0,0,0,.85)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+  }
+
+  // the name
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#e8e6e1'; x.font = '300 118px Newsreader, Georgia, serif';
+  x.letterSpacing = '-3px'; x.fillText('Syed Azmat', cx, cy + 30); x.letterSpacing = '0px';
+
+  // the plate: double rule, caption, corner ticks
+  x.lineWidth = 1.5; x.strokeStyle = 'rgba(190,205,235,.42)'; x.strokeRect(24.5, 24.5, W - 49, H - 49);
+  x.lineWidth = 1; x.strokeStyle = 'rgba(190,205,235,.18)'; x.strokeRect(33.5, 33.5, W - 67, H - 67);
+  x.fillStyle = 'rgba(190,205,235,.62)'; x.font = '400 13px Inter, sans-serif'; x.letterSpacing = '4px';
+  x.fillText('PLATE I', cx, 72);
+  x.font = 'italic 300 22px Newsreader, Georgia, serif'; x.letterSpacing = '0px'; x.fillStyle = 'rgba(232,230,225,.72)';
+  x.fillText('Planisphere of the northern heavens', cx, H - 64);
+  document.title = 'ready';
+})();
+</script>
+</body>
+</html>

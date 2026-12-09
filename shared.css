@@ -1,0 +1,59 @@
+/* ------------------------------------------------------------------
+   Design tokens and the parts shared across the site.
+   Palette: near-black, off-white, ONE accent (ice).
+   Type: Newsreader (serif, display + reading) / Inter (UI labels).
+------------------------------------------------------------------- */
+:root {
+  --bg: #05060a;
+  --fg: #e8e6e1;
+  --dim: #8b8e98;
+  --accent-rgb: 159 208 255;           /* ice */
+  --accent: rgb(var(--accent-rgb));
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--bg); color: var(--fg); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { font-family: var(--sans); line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+::selection { background: rgb(var(--accent-rgb) / .35); }
+:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+/* ---- header ------------------------------------------------------- */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.6rem var(--pad);
+  font-size: .7rem; letter-spacing: .24em; text-transform: uppercase;
+}
+.site-header a { position: relative; color: var(--dim); transition: color .35s; padding: .3rem 0; }
+.site-header a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.site-header a:hover { color: var(--fg); }
+.site-header a:hover::after { transform: scaleX(1); }
+.site-header .brand { color: var(--fg); }
+
+/* ---- the sky behind everything ------------------------------------ */
+canvas.stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+/* ---- text on a plate ---------------------------------------------- */
+.eyebrow { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--accent); }
+.prose { max-width: 38rem; margin: 0 auto; }
+.prose h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -.015em; margin: .9rem 0 .7rem; text-wrap: balance; }
+.prose .meta { color: var(--dim); font-size: .8rem; letter-spacing: .04em; margin-bottom: 3rem; }
+.prose p { font-family: var(--serif); font-size: clamp(1.1rem, 1.5vw, 1.22rem); line-height: 1.78; color: #cfcdc8; margin-bottom: 1.5em; }
+
+/* Placeholder pictures, until there are real ones: layered gradients with some tonal variety. */
+.ph.b { aspect-ratio: 3/2;  background: radial-gradient(ellipse at 30% 70%, #2a3a66 0, transparent 45%), radial-gradient(circle at 80% 20%, #e8e6e1 0, transparent 1.2%), linear-gradient(160deg, #06070d, #151a30); }
+.ph.c { aspect-ratio: 1/1;  background: conic-gradient(from 210deg at 50% 55%, #05060a, #1a1f38, rgb(var(--accent-rgb) / .35), #05060a 60%); }
+
+@media (max-width: 560px) {
+  .site-header { font-size: .62rem; letter-spacing: .18em; padding-top: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}

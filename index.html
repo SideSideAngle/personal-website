@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Azmat · Atlas</title>
+<meta name="description" content="Syed Azmat’s personal site: about, experience, projects and curiosities, set on a chart of tonight’s northern sky.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- How a link to the site looks when shared. The image address needs the full web address once the domain is chosen. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Syed Azmat">
+<meta property="og:description" content="About, experience, projects and curiosities, set on a chart of tonight’s northern sky.">
+<meta property="og:image" content="preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="plates.css">
+<style>
+  body { background:
+    radial-gradient(60vmax 40vmax at 78% 18%, rgb(var(--accent-rgb) / .055), transparent 70%),
+    radial-gradient(70vmax 50vmax at 12% 85%, rgb(70 100 200 / .07), transparent 70%),
+    var(--bg); }
+
+  .center { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; text-align: center; pointer-events: none; padding: 0 var(--pad); }
+  .center h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2.5rem, 5.5vw, 4.75rem); letter-spacing: -.025em; line-height: 1; opacity: 0; animation: fade 2.4s .3s forwards; }
+  .center p { margin-top: 1.1rem; color: var(--dim); font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 1.6vw, 1.25rem); opacity: 0; animation: fade 2.4s 1s forwards; }
+  @keyframes fade { to { opacity: 1; } }
+
+  /* Stars that double as navigation. Hover / focus reveals a short note. */
+  .constellation { list-style: none; padding: 0; position: fixed; inset: 0; z-index: 8; pointer-events: none; }
+  .constellation li { position: absolute; left: var(--x); top: var(--y); }
+  .star-link { position: relative; display: block; pointer-events: auto; padding: 1.2rem; margin: -1.2rem; }
+  .dot { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--fg);
+    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / .5), 0 0 14px 3px rgb(var(--accent-rgb) / .55);
+    animation: pulse 4.2s ease-in-out infinite; transition: transform .5s cubic-bezier(.2,.7,.2,1), background .4s; }
+  .constellation li:nth-child(2) .dot { animation-delay: -1.4s; }
+  .constellation li:nth-child(3) .dot { animation-delay: -2.8s; }
+  .constellation li:nth-child(4) .dot { animation-delay: -.7s; }
+  @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+  .star-link::before { content: ''; position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid rgb(var(--accent-rgb) / .0);
+    border-radius: 50%; transition: border-color .5s, transform .6s cubic-bezier(.2,.7,.2,1); transform: scale(.4); }
+  .star-link:hover .dot, .star-link:focus-visible .dot { transform: scale(1.5); background: var(--accent); }
+  .star-link:hover::before, .star-link:focus-visible::before { border-color: rgb(var(--accent-rgb) / .6); transform: scale(1); }
+  .star-link:focus-visible { outline: none; }
+
+  .note { position: absolute; left: 50%; top: calc(50% + 1.5rem); transform: translate(-50%, 4px); width: max-content; max-width: 16rem; text-align: center; pointer-events: none; }
+  .note b { display: block; font-weight: 400; font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; color: var(--fg); }
+  .note span { display: block; margin-top: .45rem; font-family: var(--serif); font-style: italic; font-size: .98rem; line-height: 1.35; color: var(--dim); opacity: 0; transition: opacity .6s; }
+  .note { opacity: .75; transition: opacity .5s, transform .6s cubic-bezier(.2,.7,.2,1); }
+  .star-link:hover .note, .star-link:focus-visible .note { opacity: 1; transform: translate(-50%, 0); }
+  .star-link:hover .note span, .star-link:focus-visible .note span { opacity: 1; }
+
+  @media (hover: none) { .note span { opacity: 1; font-size: .85rem; } .note { max-width: 11rem; } }
+  @media (max-width: 700px) {
+    .constellation li { left: var(--mx); top: var(--my); }
+  }
+  /* atlas layer sits between the live sky and the content */
+  #atlas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .plate { position: fixed; z-index: 6; left: var(--pad); bottom: 3rem; min-width: 17rem; pointer-events: none; }
+  .hint { display: block; margin-bottom: .2rem; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--fg); opacity: .8; }
+  #coords { display: block; min-height: 1.6em; font-family: var(--sans); font-size: .66rem; letter-spacing: .18em; text-transform: none; color: var(--dim); font-variant-numeric: tabular-nums; white-space: pre; }
+  /* the plate number, printed in the corner as on an atlas page */
+  .site-header { align-items: flex-start; }
+  .plate-title { position: relative; text-align: right; color: var(--fg); text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
+  .plate-title > span { display: block; margin-right: -.24em; padding: .3rem 0; }
+  /* the chart's note: a small "i" beside the subtitle, shown on hover or keyboard focus */
+  .info { display: inline-block; width: 1.15rem; height: 1.15rem; margin-left: .4rem; padding: 0; vertical-align: -.2em; background: none; cursor: help;
+    border: 1px solid rgb(var(--accent-rgb) / .45); border-radius: 50%; color: var(--dim); transition: color .35s, border-color .35s; }
+  .info svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+  .info:hover, .info:focus-visible { color: var(--fg); border-color: var(--accent); }
+  .chart-note { display: none; position: absolute; right: 0; top: 100%; width: 17rem; padding: .85rem 1rem; text-align: left;
+    background: rgb(8 10 17 / .94); border: 1px solid rgb(var(--accent-rgb) / .28); font-family: var(--serif); font-style: italic; font-size: .95rem; line-height: 1.5; letter-spacing: normal; text-transform: none; color: var(--fg); }
+  .info:hover + .chart-note, .info:focus + .chart-note, .info:focus-visible + .chart-note { display: block; animation: note-in .4s; }
+  @keyframes note-in { from { opacity: 0; } }
+  .plate-title em { display: block; font-family: var(--serif); font-size: .95rem; letter-spacing: normal; text-transform: none; color: var(--dim); }
+  /* bottom-left controls: the sky's speed, and the chart-only view */
+  .controls { position: fixed; z-index: 30; left: var(--pad); bottom: 1rem; display: flex; gap: 1.8rem; }
+  .controls button { padding: .5rem 0; text-align: left; background: none; border: 0; cursor: pointer; color: var(--dim);
+    font: inherit; font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+  .controls button:hover { color: var(--fg); }
+  /* chart-only view: the name, doorways and links fade away, leaving the whole atlas */
+  .center, .constellation, .socials { transition: opacity .7s, visibility 0s; }
+  body.chart-only .center, body.chart-only .constellation, body.chart-only .socials { opacity: 0; visibility: hidden; transition: opacity .7s, visibility 0s .7s; }
+  /* social links, bottom right */
+  .socials { position: fixed; z-index: 9; display: flex; right: calc(var(--pad) - .6rem); bottom: .7rem; }
+  .socials a { display: block; padding: .6rem; color: var(--dim); transition: color .35s; }
+  .socials a:hover, .socials a:focus-visible { color: var(--fg); }
+  .socials svg { display: block; width: 1rem; height: 1rem; fill: currentColor; }
+  .note b { text-shadow: 0 0 10px var(--bg), 0 0 4px var(--bg); }
+  @media (max-width: 700px) { .plate { display: none; } .controls { flex-direction: column; gap: 0; bottom: .6rem; } }
+</style>
+</head>
+<body>
+<canvas class="stage" id="sky" aria-hidden="true"></canvas>
+<canvas id="atlas" aria-hidden="true"></canvas>
+<div class="plate"><span class="hint">Move across the chart</span><span id="coords"></span></div>
+
+<header class="site-header">
+  <a class="brand" href="index.html">Atlas</a>
+  <div class="plate-title"><span>Plate I</span><em>Planisphere of the northern heavens<button class="info" type="button" aria-label="About this chart" aria-describedby="chart-note"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4.8" r="1.05"/><rect x="7.2" y="7" width="1.6" height="5.2" rx=".8"/></svg></button><span class="chart-note" id="chart-note" role="tooltip">The stars that turn with this chart are real, placed using measurements from the Hipparcos satellite. It opens turned to match tonight’s sky. The four glowing ones are doorways.</span></em></div>
+</header>
+
+<main class="center">
+  <h1>Syed Azmat</h1>
+  <p>Building, learning, and looking up.</p>
+</main>
+
+<ul class="constellation">
+  <li style="--x:22%;--y:34%;--mx:26%;--my:21%"><a class="star-link" href="#about"><i class="dot"></i>
+    <span class="note"><b>About</b><span>Who is looking up.</span></span></a></li>
+  <li style="--x:74%;--y:30%;--mx:73%;--my:27%"><a class="star-link" href="#experience"><i class="dot"></i>
+    <span class="note"><b>Experience</b><span>Where I have worked.</span></span></a></li>
+  <li style="--x:66%;--y:72%;--mx:70%;--my:73%"><a class="star-link" href="#projects"><i class="dot"></i>
+    <span class="note"><b>Projects</b><span>Things I make.</span></span></a></li>
+  <li style="--x:31%;--y:73%;--mx:30%;--my:78%"><a class="star-link" href="#curiosities"><i class="dot"></i>
+    <span class="note"><b>Curiosities</b><span>Random things about me.</span></span></a></li>
+</ul>
+
+<!-- social icons, drawn once and reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-resume" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688l-.011-.013-2.914-2.914-.013-.011Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 16 16"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+</svg>
+
+<nav class="socials" aria-label="Elsewhere">
+  <a href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener" aria-label="Résumé" title="Résumé"><svg aria-hidden="true"><use href="#i-resume"/></svg></a>
+  <a href="https://x.com/sidesideangle" target="_blank" rel="me noopener" aria-label="X" title="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+  <a href="https://www.linkedin.com/in/syed-azmat0/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+  <a href="https://github.com/SideSideAngle" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
+  <a href="mailto:ssazmat0@gmail.com" aria-label="Email" title="ssazmat0@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
+</nav>
+
+<dialog class="plates" id="plates">
+  <div class="frame">
+    <button class="close" type="button" aria-label="Close and return to the atlas">×</button>
+      <article class="sheet" data-key="about" data-plate="II" data-name="About" tabindex="-1" hidden>
+        <div class="prose">
+          <span class="eyebrow">Plate II · About</span>
+          <h1 id="h-about">A little about me</h1>
+
+          <!-- at a glance: the essentials, for a visitor in a hurry -->
+          <div class="glance">
+            <p class="who">Syed Azmat. I go by Shahzaib.</p>
+            <p>Looking for a job, preferably at a startup in SF or NYC.</p>
+            <p class="links">
+              <a href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-resume"/></svg>Résumé</a>
+              <a href="https://x.com/sidesideangle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-x"/></svg>X</a>
+              <a href="https://www.linkedin.com/in/syed-azmat0/" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+              <a href="https://github.com/SideSideAngle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+              <a href="mailto:ssazmat0@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>ssazmat0@gmail.com</a>
+            </p>
+          </div>
+
+          <h2 class="part">The sky</h2>
+          <p>I took an astronomy class given by my high school’s principal, who was also a math teacher who also had a strong passion for space. It quickly became one of the most fascinating classes I ever took.</p>
+          <p>Since then, on clear nights, I’ve loved staring up at the sky. Its vast, vibrant beauty. I always enjoy a clear blue sky, but I love seeing the dark night with shining stars, like a dark cloth studded with diamonds. You could stare at it endlessly and it’ll never bore you. Maybe you’ll see more, new stars. Maybe the same ones seem brighter. Maybe you see a constellation. I will never forget when I was blessed to see a random shooting star one night.</p>
+          <p>That’s just the sky. Beyond it lies an endless expanse, a never-ending celestial archipelago of phenomena, extremes, and mystery. Stars, planets, galaxies, black holes. All brimming with knowledge, pushing extremes, but still mysterious to us.</p>
+          <p>Looking back, I think that’s why I’ve found space so fascinating since. It encourages endlessness, knowledge, even taking things to uncomfortable extremes. It’s what inspired the design of this website.</p>
+
+          <h2 class="part">Me</h2>
+          <p>My name is Syed Azmat, though I usually go by my middle name Shahzaib. I like a lot of things. Some of those things are building, thinking, learning, competitive video games (particularly first person shooters), AI, photography, Dragon Ball, working out, meeting new people, public speaking, sports, my car, my PC, Philly cheesesteaks, among a bunch more things.</p>
+          <p>I went on a trip to Pakistan last summer and something about it made me decide I wanted to gain more experiences. I talked to more people, took more risks, went out more, and cared less about what people thought. I had more and different friend groups, took graduate coursework, had a crush, and grasped opportunities I would have let go of. All of which led to more and new experiences.</p>
+          <p>A long time ago, I met some extremely good Apex Legends players online. Since then, I’ve wanted to get really good at the game, a mindset which has carried over to other aspects of my life. I like learning and doing a lot, and going deep. I like being around and observing those who are good, trying to see how they see the world, how they do what they do. I like getting good, to see if that would change how I see the world, how I experience the world.</p>
+          <p>It is upon these two principles, along with my religion, that I lead my life.</p>
+          <p>Currently looking for a job, preferably at a startup in SF or NYC. But I’m open to interesting work anywhere I can learn. Thanks for your time, feel free to reach out. Take some time and travel among the stars.</p>
+          <p class="links end">
+            <a href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-resume"/></svg>Résumé</a>
+            <a href="https://x.com/sidesideangle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-x"/></svg>X</a>
+            <a href="https://www.linkedin.com/in/syed-azmat0/" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a href="https://github.com/SideSideAngle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            <a href="mailto:ssazmat0@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg>ssazmat0@gmail.com</a>
+          </p>
+        </div>
+      </article>
+      <article class="sheet" data-key="experience" data-plate="III" data-name="Experience" tabindex="-1" hidden>
+        <div class="prose">
+          <span class="eyebrow">Plate III · Experience</span>
+          <h1 id="h-experience">Work so far</h1>
+
+          <div class="role">
+            <h2>Software Development Team Lead</h2>
+            <p class="where">Acuitii · Detroit, MI · Jan. 2026 – May 2026</p>
+            <ul>
+              <li>Led a 4-person team to ship 5 features into Acuitii, a live pharmacology study app (1,000+ downloads): 2 quiz-driven games, AI flashcard and question generators, and a medical chatbot.</li>
+              <li>Built the OpenAI integration for the 3 AI features, offered in the paid tier, running it server-side on Cloud Run and Firebase to protect API keys, with guardrails that keep the chatbot to medical topics.</li>
+              <li>Established peer code review where teammates tested each other’s branches and caught mistakes as features took shape, with all 4 of us approving large merges before client presentations.</li>
+              <li>Delivered development, requirements, design and test plan documents for the client’s future use, and used weekly meetings to clarify requirements and act on feedback, as well as monthly presentations to showcase progress.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h2>Technology Sales Associate</h2>
+            <p class="where">Best Buy · Roseville, MI · Oct. 2023 – Present</p>
+            <ul>
+              <li>Learned to uncover the real problem behind a request through conversations with 100+ customers a month, then explain computer and electronics specs in plain language so they can choose with confidence.</li>
+              <li>Turned around a couple frustrated by poor product recommendations and a badly handled installation by working with them to find the right fit; they told my manager how thorough and knowledgeable I was.</li>
+            </ul>
+          </div>
+          <div class="role">
+            <h2>B.E. in Computer Science</h2>
+            <p class="where">Wayne State University · Detroit, MI · May 2026</p>
+          </div>
+          <a class="more" href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener">See the full résumé →</a>
+        </div>
+      </article>
+      <article class="sheet" data-key="projects" data-plate="IV" data-name="Projects" tabindex="-1" hidden>
+        <div class="prose">
+          <span class="eyebrow">Plate IV · Projects</span>
+          <h1 id="h-projects">Things I make</h1>
+          <p class="meta">Placeholders</p>
+          <div class="project">
+            <div class="ph b" role="img" aria-label="Placeholder image"></div>
+            <div>
+              <h2>Project name</h2>
+              <p>What it is, why you made it, and what you learned along the way.</p>
+              <ul class="stack"><li>Language</li><li>Framework</li><li>Tool</li></ul>
+              <a href="https://github.com/" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+          <div class="project">
+            <div class="ph c" role="img" aria-label="Placeholder image"></div>
+            <div>
+              <h2>Another project</h2>
+              <p>What it is, why you made it, and what you learned along the way.</p>
+              <ul class="stack"><li>Language</li><li>Framework</li><li>Tool</li></ul>
+              <a href="https://github.com/" target="_blank" rel="noopener">View on GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="sheet" data-key="curiosities" data-plate="V" data-name="Curiosities" tabindex="-1" hidden>
+        <div class="prose">
+          <span class="eyebrow">Plate V · Curiosities</span>
+          <h1 id="h-curiosities">Random things about me</h1>
+          <p class="meta">A start, from what you have told me</p>
+          <ul class="facts">
+            <li>I like sitting outside on clear nights, just watching the stars.</li>
+            <li>I once saw a shooting star, on my own, with the naked eye.</li>
+            <li>I am fascinated by the ways people have drawn space on paper.</li>
+            <li>Something you are learning right now.</li>
+            <li>Something nobody would guess about you.</li>
+          </ul>
+        </div>
+      </article>
+    <nav class="turn" aria-label="Turn the page"></nav>
+  </div>
+</dialog>
+
+<dialog class="reader" id="reader" aria-label="Résumé">
+  <div class="reader-frame">
+    <div class="reader-bar">
+      <span class="eyebrow">Résumé</span>
+      <a href="SyedAzmat_Resume.pdf" download>Download</a>
+      <button type="button" aria-label="Close the résumé">×</button>
+    </div>
+    <iframe title="Résumé of Syed Azmat"></iframe>
+  </div>
+</dialog>
+
+<script src="stars.js"></script>
+<script src="atlas.js"></script>
+<script>
+(function () {
+  const c = document.getElementById('sky'), x = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, layers, mx = 0, my = 0, tx = 0, ty = 0, t = 0, raf = 0, last = performance.now(), shoot = null, nextShoot = 4 + Math.random() * 5, held = false;
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function init() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const area = Math.max(.4, W * H / (1000 * 700));
+    // faint depth behind the real stars of the atlas. far -> near: smaller, slower, less parallax
+    layers = [
+      { n: 70, depth: .12, drift: 1.6, r: [.3, .65], a: [.15, .4] },
+      { n: 25, depth: .35, drift: 4.5, r: [.4, .8],  a: [.2, .45] },
+    ].map(L => ({ ...L, stars: Array.from({ length: Math.round(L.n * area) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: rand(...L.r), a: rand(...L.a),
+      ph: rand(0, 6.28), tw: rand(.4, 1.8), warm: Math.random() })) }));
+  }
+
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    for (const L of layers) {
+      for (const s of L.stars) {
+        const px = ((s.x + t * L.drift - mx * L.depth * 38) % W + W) % W;
+        const py = ((s.y + t * L.drift * .25 - my * L.depth * 24) % H + H) % H;
+        const a = s.a * (reduce ? 1 : .72 + .28 * Math.sin(t * s.tw + s.ph));
+        x.fillStyle = s.warm > .8 ? `rgba(255,226,196,${a})` : s.warm < .25 ? `rgba(190,215,255,${a})` : `rgba(238,240,248,${a})`;
+        x.beginPath(); x.arc(px, py, s.r, 0, 6.2832); x.fill();
+        if (s.r > 1.35) { x.fillStyle = `rgba(200,215,255,${a * .12})`; x.beginPath(); x.arc(px, py, s.r * 3.2, 0, 6.2832); x.fill(); }
+      }
+    }
+    if (shoot) {
+      const p = shoot.life / shoot.max, fade = Math.min(1, p / .15) * Math.min(1, (1 - p) / .3);   // quick to appear, holds, then burns out
+      const gone = shoot.dist * p, tail = Math.min(shoot.tail, gone);                              // tail grows out of the starting point
+      const hx = shoot.x + shoot.ux * gone, hy = shoot.y + shoot.uy * gone;
+      const tx2 = hx - shoot.ux * tail, ty2 = hy - shoot.uy * tail;
+      const g = x.createLinearGradient(hx, hy, tx2, ty2);
+      g.addColorStop(0, `rgba(255,255,255,${.9 * fade})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.strokeStyle = g; x.lineWidth = shoot.w; x.lineCap = 'round'; x.beginPath(); x.moveTo(hx, hy); x.lineTo(tx2, ty2); x.stroke();
+    }
+  }
+
+  // A long diagonal flight: enters along the top or a side, near an upper corner,
+  // and crosses toward the opposite lower area, so the whole path is on screen.
+  function spawn() {
+    const dir = Math.random() < .5 ? 1 : -1;                  // 1: upper left to lower right, -1: the mirror image
+    const flip = v => dir === 1 ? v : W - v;
+    const fromTop = Math.random() < .6;
+    const sx = flip((fromTop ? rand(.02, .4) : rand(0, .06)) * W);
+    const sy = (fromTop ? rand(0, .1) : rand(.05, .4)) * H;
+    const ex = flip(rand(.62, .96) * W), ey = rand(.55, .9) * H;
+    const len = Math.hypot(ex - sx, ey - sy), dist = len * rand(.8, 1);
+    return { x: sx, y: sy, ux: (ex - sx) / len, uy: (ey - sy) / len, dist,
+             life: 0, max: dist / rand(650, 1000), tail: rand(130, 280), w: rand(1.1, 1.8) };
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000); last = now; t += dt;
+    const k = 1 - Math.pow(.002, dt); mx += (tx - mx) * k * .5; my += (ty - my) * k * .5;
+    nextShoot -= dt;
+    if (!shoot && nextShoot <= 0) {
+      shoot = spawn();
+      nextShoot = rand(14, 32);             // rare, and unpredictable: a real one is a gift
+    }
+    if (shoot) { shoot.life += dt; if (shoot.life > shoot.max) shoot = null; }
+    draw();
+  }
+
+  init();
+  if (reduce) { draw(); addEventListener('resize', () => { init(); draw(); }); return; }
+  addEventListener('resize', () => { init(); if (held) draw(); });
+  addEventListener('pointermove', e => { tx = (e.clientX / W) * 2 - 1; ty = (e.clientY / H) * 2 - 1; }, { passive: true });
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  const run = () => { if (!raf && !held && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  addEventListener('plate', e => { held = e.detail.open; held ? stop() : run(); });
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : run(); });
+  run();
+})();
+</script>
+<script src="plates.js"></script>
+<script src="resume.js"></script>
+</body>
+</html>
