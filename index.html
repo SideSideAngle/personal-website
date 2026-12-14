@@ -115,7 +115,7 @@
   <li style="--x:74%;--y:30%;--mx:73%;--my:27%"><a class="star-link" href="#experience"><i class="dot"></i>
     <span class="note"><b>Experience</b><span>Where I have worked.</span></span></a></li>
   <li style="--x:66%;--y:72%;--mx:70%;--my:73%"><a class="star-link" href="#projects"><i class="dot"></i>
-    <span class="note"><b>Projects</b><span>Things I make.</span></span></a></li>
+    <span class="note"><b>Projects</b><span>Things I build.</span></span></a></li>
   <li style="--x:31%;--y:73%;--mx:30%;--my:78%"><a class="star-link" href="#curiosities"><i class="dot"></i>
     <span class="note"><b>Curiosities</b><span>Random things about me.</span></span></a></li>
 </ul>
@@ -130,7 +130,7 @@
 </svg>
 
 <nav class="socials" aria-label="Elsewhere">
-  <a href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener" aria-label="Résumé" title="Résumé"><svg aria-hidden="true"><use href="#i-resume"/></svg></a>
+  <a href="SyedAzmat_Resume.pdf" data-pdf="Résumé" target="_blank" rel="noopener" aria-label="Résumé" title="Résumé"><svg aria-hidden="true"><use href="#i-resume"/></svg></a>
   <a href="https://x.com/sidesideangle" target="_blank" rel="me noopener" aria-label="X" title="X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
   <a href="https://www.linkedin.com/in/syed-azmat0/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
   <a href="https://github.com/SideSideAngle" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
@@ -150,7 +150,7 @@
             <p class="who">Syed Azmat. I go by Shahzaib.</p>
             <p>Looking for a job, preferably at a startup in SF or NYC.</p>
             <p class="links">
-              <a href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-resume"/></svg>Résumé</a>
+              <a href="SyedAzmat_Resume.pdf" data-pdf="Résumé" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-resume"/></svg>Résumé</a>
               <a href="https://x.com/sidesideangle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-x"/></svg>X</a>
               <a href="https://www.linkedin.com/in/syed-azmat0/" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
               <a href="https://github.com/SideSideAngle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
@@ -171,7 +171,7 @@
           <p>It is upon these two principles, along with my religion, that I lead my life.</p>
           <p>Currently looking for a job, preferably at a startup in SF or NYC. But I’m open to interesting work anywhere I can learn. Thanks for your time, feel free to reach out. Take some time and travel among the stars.</p>
           <p class="links end">
-            <a href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-resume"/></svg>Résumé</a>
+            <a href="SyedAzmat_Resume.pdf" data-pdf="Résumé" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-resume"/></svg>Résumé</a>
             <a href="https://x.com/sidesideangle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-x"/></svg>X</a>
             <a href="https://www.linkedin.com/in/syed-azmat0/" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
             <a href="https://github.com/SideSideAngle" target="_blank" rel="me noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
@@ -206,31 +206,30 @@
             <h2>B.E. in Computer Science</h2>
             <p class="where">Wayne State University · Detroit, MI · May 2026</p>
           </div>
-          <a class="more" href="SyedAzmat_Resume.pdf" data-resume target="_blank" rel="noopener">See the full résumé →</a>
+          <a class="more" href="SyedAzmat_Resume.pdf" data-pdf="Résumé" target="_blank" rel="noopener">See the full résumé →</a>
         </div>
       </article>
       <article class="sheet" data-key="projects" data-plate="IV" data-name="Projects" tabindex="-1" hidden>
         <div class="prose">
           <span class="eyebrow">Plate IV · Projects</span>
-          <h1 id="h-projects">Things I make</h1>
-          <p class="meta">Placeholders</p>
+          <h1 id="h-projects">Things I build</h1>
           <div class="project">
-            <div class="ph b" role="img" aria-label="Placeholder image"></div>
-            <div>
-              <h2>Project name</h2>
-              <p>What it is, why you made it, and what you learned along the way.</p>
-              <ul class="stack"><li>Language</li><li>Framework</li><li>Tool</li></ul>
-              <a href="https://github.com/" target="_blank" rel="noopener">View on GitHub ↗</a>
-            </div>
+            <h2>Low-Dose Heart X-ray Denoising</h2>
+            <p class="where">Graduate team project · Mar. 2026 – Apr. 2026</p>
+            <p>Heart X-rays taken at a lower radiation dose are safer for the patient, but they come out grainy. We trained a neural network to predict that grain and subtract it. I wrote the first version of the 17-layer network, and at the lowest simulated dose it raised similarity to the clean image from 0.18 to 0.94 (1.0 means identical).</p>
+            <p>The part I care about most: we split the data by patient, not by video frame, so near-identical frames never landed in both training and testing. Every result comes from patients the models had never seen. We also tried a 3-frame version that reads neighboring frames; it scored higher at every dose for under 1% more run time.</p>
+            <ul class="stack"><li>Python</li><li>PyTorch</li></ul>
+            <p class="actions"><a href="https://github.com/gklpcsgn/cadica-denoising" target="_blank" rel="noopener">View on GitHub ↗</a><a href="Low-Dose-Angiography-Denoising-Report.pdf" data-pdf="Project report" target="_blank" rel="noopener">Read the report</a></p>
+            <a class="thumb" href="https://github.com/gklpcsgn/cadica-denoising" target="_blank" rel="noopener" tabindex="-1"><img src="images/project-xray.png" width="1200" height="600" alt="Card for the cadica-denoising repository on GitHub" loading="lazy"></a>
           </div>
           <div class="project">
-            <div class="ph c" role="img" aria-label="Placeholder image"></div>
-            <div>
-              <h2>Another project</h2>
-              <p>What it is, why you made it, and what you learned along the way.</p>
-              <ul class="stack"><li>Language</li><li>Framework</li><li>Tool</li></ul>
-              <a href="https://github.com/" target="_blank" rel="noopener">View on GitHub ↗</a>
-            </div>
+            <h2>Client-Side Encryption for Amazon S3</h2>
+            <p class="where">Open source · Oct. 2025 – Dec. 2025</p>
+            <p>s3fs-FUSE (10k+ stars) lets you mount an S3 bucket like a normal folder, but it stored files readable by anyone with access to the bucket. I added transparent AES-256-CBC encryption: files are encrypted as they upload and decrypted as they download, in an OpenSSL-compatible format, with round trips verified from 0 B to 100 MB.</p>
+            <p>I had never read a codebase like it, so I traced the C++ I/O path with debug logs, libcurl output and XOR markers to find where file data could be intercepted. Along the way I fixed two critical bugs: files under 10 MB were left unencrypted in S3, and the last block of large uploads was dropped.</p>
+            <ul class="stack"><li>C++</li><li>OpenSSL</li><li>FUSE</li></ul>
+            <p class="actions"><a href="https://github.com/SideSideAngle/s3fs-fuse" target="_blank" rel="noopener">View on GitHub ↗</a></p>
+            <a class="thumb" href="https://github.com/SideSideAngle/s3fs-fuse" target="_blank" rel="noopener" tabindex="-1"><img src="images/project-s3fs.png" width="1200" height="600" alt="Card for the s3fs-fuse repository on GitHub" loading="lazy"></a>
           </div>
         </div>
       </article>
@@ -252,14 +251,14 @@
   </div>
 </dialog>
 
-<dialog class="reader" id="reader" aria-label="Résumé">
+<dialog class="reader" id="reader" aria-label="Document">
   <div class="reader-frame">
     <div class="reader-bar">
-      <span class="eyebrow">Résumé</span>
+      <span class="eyebrow">Document</span>
       <a href="SyedAzmat_Resume.pdf" download>Download</a>
-      <button type="button" aria-label="Close the résumé">×</button>
+      <button type="button" aria-label="Close">×</button>
     </div>
-    <iframe title="Résumé of Syed Azmat"></iframe>
+    <iframe title="Document"></iframe>
   </div>
 </dialog>
 
@@ -348,6 +347,6 @@
 })();
 </script>
 <script src="plates.js"></script>
-<script src="resume.js"></script>
+<script src="pdf-reader.js"></script>
 </body>
 </html>

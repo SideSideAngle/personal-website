@@ -64,13 +64,18 @@
 .more:hover { color: var(--accent); }
 
 /* ---- projects ----------------------------------------------------- */
-.project { display: grid; grid-template-columns: 12rem 1fr; gap: 1.4rem; padding: 1.5rem 0; border-top: 1px solid rgb(190 205 235 / .14); }
-.project .ph { aspect-ratio: 16/10; width: 100%; }
+.project { padding: 1.5rem 0; border-top: 1px solid rgb(190 205 235 / .14); }
+.project .thumb { display: block; margin-top: 1.3rem; border: 1px solid rgb(190 205 235 / .2); opacity: .88; transition: opacity .3s, border-color .3s; }
+.project .thumb:hover { opacity: 1; border-color: rgb(190 205 235 / .5); }
+.project .thumb img { display: block; width: 100%; height: auto; }
 .project h2 { font-family: var(--serif); font-weight: 300; font-size: 1.45rem; margin: 0 0 .35rem; line-height: 1.25; }
 .sheet .prose .project p { font-size: 1.02rem; line-height: 1.6; margin-bottom: .6rem; }
+.sheet .prose .project .where { font-size: .82rem; line-height: 1.5; margin-bottom: 1rem; }
 .stack { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
 .stack li { border: 1px solid rgb(190 205 235 / .2); border-radius: 2rem; padding: .1rem .65rem; font-size: .7rem; color: var(--dim); }
-.project a { font-size: .8rem; color: var(--accent); }
+.sheet .prose .project .actions { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0; font-size: .8rem; }
+.project .actions a { font-size: .8rem; color: var(--accent); }
+.project .actions a:hover { color: var(--fg); }
 
 /* ---- curiosities -------------------------------------------------- */
 .facts { list-style: none; padding: 0; }
@@ -93,7 +98,6 @@
 /* ---- phones: the plate fills the screen --------------------------- */
 @media (max-width: 640px) {
   .frame { width: calc(100% - 1rem); height: calc(100dvh - 1rem); }
-  .project { grid-template-columns: 1fr; gap: .9rem; }
   .turn .word { display: none; }
   .turn { margin: 0 .8rem; font-size: .6rem; letter-spacing: .14em; }
 }

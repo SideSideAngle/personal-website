@@ -2,8 +2,7 @@
 
 ## Next
 
-- **Projects.** Replace the placeholders. Candidates from the résumé: low-dose heart X-ray denoising,
-  client-side encryption for s3fs-FUSE, Acuitii. Each needs a plain-language description, tech stack and GitHub link.
+- **Projects** (done). GitHub cards are saved in `images/`; the X-ray project has a "Read the report" quick look (`pdf-reader.js`, any link with `data-pdf="Name"`). Could swap the cards for real screenshots or result charts later.
 - **Curiosities.** Replace the placeholders with real one-line facts.
 - Put it online: choose hosting and a domain. Then give `og:image` in `index.html` the full address of `preview.jpg`.
 
