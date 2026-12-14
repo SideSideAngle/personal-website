@@ -277,13 +277,13 @@
 (function () {
   const c = document.getElementById('sky'), x = c.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let W, H, layers, mx = 0, my = 0, tx = 0, ty = 0, t = 0, raf = 0, last = performance.now(), shoot = null, nextShoot = 4 + Math.random() * 5, held = false;
+  let W, H, dpr = 1, layers, mx = 0, my = 0, tx = 0, ty = 0, t = 0, raf = 0, last = performance.now(), shoot = null, nextShoot = 4 + Math.random() * 5, held = false;
   const rand = (a, b) => a + Math.random() * (b - a);
 
   function init() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    dpr = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
-    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.width = W * dpr; c.height = H * dpr;
     const area = Math.max(.4, W * H / (1000 * 700));
     // faint depth behind the real stars of the atlas. far -> near: smaller, slower, less parallax
     layers = [
@@ -295,6 +295,7 @@
   }
 
   function draw() {
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);   // every frame: the browser can reset a canvas (see atlas.js)
     x.clearRect(0, 0, W, H);
     for (const L of layers) {
       for (const s of L.stars) {

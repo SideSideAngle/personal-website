@@ -135,7 +135,7 @@
   }
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-    c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.width = W * dpr; c.height = H * dpr;
     cx = W * .5; cy = H * .5;
     measure();
     // px per degree: sized to the window's height, so the chart's rim stays in view. Anything passing
@@ -193,6 +193,9 @@
     if (Math.abs(bareAmt - (bare ? 1 : 0)) < .002) bareAmt = bare ? 1 : 0;
     k = kHome + (kFit - kHome) * bareAmt * bareAmt * (3 - 2 * bareAmt);
     const blocked = bareAmt > .5 ? kept : avoid;
+    // set every frame, not just on resize: if the browser resets the canvas (a graphics-driver hiccup, wake from sleep,
+    // a display change) the transform falls back to 1:1, the chart shrinks on a scaled display and old frames pile up
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
     x.clearRect(0, 0, W, H);
     const base = touch ? .2 : .13;                         // how visible the figures are at rest
 
