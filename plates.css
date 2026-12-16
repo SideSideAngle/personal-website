@@ -117,3 +117,6 @@
   .turn .word { display: none; }
   .turn { margin: 0 .8rem; font-size: .6rem; letter-spacing: .14em; }
 }
+
+/* Arabic in the middle of a line: the fallback font sets smaller than the Latin text */
+[lang="ar"] { font-size: 1.2em; line-height: 1; }
