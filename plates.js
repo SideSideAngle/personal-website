@@ -3,7 +3,8 @@
      - each plate has its own address (index.html#about), so it can be shared
      - close with the X, a click outside, Esc, or the browser's Back button
      - previous / next turn the page; Plate I is the atlas itself
-     - each plate remembers how far down you had read
+     - closing a plate and opening it again returns to where you had read to;
+       turning to a plate with the previous / next links starts it at the top
      - the sky holds still while a plate is open ("plate" event)
 ------------------------------------------------------------------- */
 (function () {
@@ -13,7 +14,7 @@
   const keys = sheets.map(s => s.dataset.key);
   const turn = dialog.querySelector('.turn');
   const places = {};
-  let current = null, closing = 0, leaving = false;
+  let current = null, closing = 0, leaving = false, turned = false;
 
   const wanted = () => { const k = location.hash.slice(1); return keys.includes(k) ? k : null; };
   const sheetOf = k => sheets[keys.indexOf(k)];
@@ -48,7 +49,8 @@
     hold(true);
     void dialog.offsetWidth;                              // so the fade has somewhere to start from
     dialog.classList.add('in');
-    sheet.scrollTop = places[key] || 0;
+    sheet.scrollTop = turned ? 0 : places[key] || 0;
+    turned = false;
     sheet.focus({ preventScroll: true });                 // arrow keys and space scroll the plate
   }
 
@@ -68,7 +70,7 @@
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const key = a.getAttribute('href').slice(1);
-    if (keys.includes(key)) { e.preventDefault(); open(key); }
+    if (keys.includes(key)) { e.preventDefault(); turned = !!a.closest('.turn'); open(key); turned = false; }
     else if (!key) { e.preventDefault(); close(); }
   });
 

@@ -82,6 +82,22 @@
 .facts li { position: relative; padding: .75rem 0 .75rem 2rem; font-family: var(--serif); font-size: 1.18rem; line-height: 1.55; color: #cfcdc8; }
 .facts li::before { content: ''; position: absolute; left: .25rem; top: 1.45rem; width: 5px; height: 5px; border-radius: 50%; background: var(--fg); box-shadow: 0 0 8px 2px rgb(var(--accent-rgb) / .55); }
 
+/* ---- small icons and words that show a picture ---------------------------- */
+.ico { display: inline-block; width: 1.05em; height: 1.05em; vertical-align: -.2em; margin-right: .32em; object-fit: contain; }
+.tag { white-space: nowrap; }
+.sheet .prose .where .ico { width: 1.35em; height: 1.35em; vertical-align: -.34em; margin-right: .5em; }
+.sheet .prose .where .ico[src*="waynestate"] { width: auto; }
+.peek { display: inline; padding: 0; background: none; border: 0; border-bottom: 1px dotted rgb(var(--accent-rgb) / .75);
+  font: inherit; color: inherit; cursor: help; transition: color .25s, border-color .25s; }
+.peek:hover, .peek:focus-visible { color: var(--accent); border-bottom-color: var(--accent); outline: none; }
+.peek-card { position: fixed; z-index: 5; margin: 0; padding: 6px; width: min(17rem, 100vw - 1rem); pointer-events: none;
+  background: rgb(5 6 10 / .97); border: 1px solid rgb(190 205 235 / .28); box-shadow: 0 10px 40px rgb(0 0 0 / .55);
+  opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+.peek-card.on { opacity: 1; transform: none; }
+.peek-card .pics { display: grid; gap: 6px; }
+.peek-card img { display: block; width: 100%; height: auto; }
+.peek-card figcaption { padding: .55rem .3rem .25rem; font-family: var(--sans); font-size: .7rem; letter-spacing: .04em; line-height: 1.45; color: var(--dim); }
+
 /* ---- résumé quick look --------------------------------------------- */
 .reader { width: min(56rem, 100vw - 3rem); height: calc(100dvh - 3rem); max-width: none; max-height: none; margin: auto; padding: 0;
   background: rgb(5 6 10 / .97); border: 1px solid rgb(190 205 235 / .24); color: var(--fg); }

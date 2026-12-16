@@ -6,6 +6,17 @@
 - **Curiosities.** Replace the placeholders with real one-line facts.
 - Put it online: choose hosting and a domain. Then give `og:image` in `index.html` the full address of `preview.jpg`.
 
+## Waiting on pictures (Curiosities)
+
+Hover pictures and small icons are done for what exists in `images/`. Still needed, then wire in (`peek` button or `icon-*.png` + `.ico`):
+- Hover: PS4 box (on "PS4"), all my CoD games (on "Call of Duty phase"), Masters lobby screenshot (on "Masters"),
+  my current notebooks (on "paper notebook"), GatewaySZ from PC settings (on "named"), me and the Passat (on the car).
+- Icons: Warcraft III (the others are in).
+- Photography plate link at the end of the Canon sentence: "Check the Photography plate for some of my work."
+  Left out until that plate exists.
+- The triangle-rules graphic and the Canon photo are not mine (a web graphic and a product shot): swap for my own or credit.
+- Capstone class photo shows classmates' faces: check they are fine with it, or drop that hover.
+
 ## Ideas for later
 
 - **Words you can touch (About).** Certain words in the text react to the cursor: showing an image,

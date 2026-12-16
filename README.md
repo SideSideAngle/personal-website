@@ -18,7 +18,9 @@ Open `index.html` in a browser.
 | `atlas.js` | Draws the star chart, constellations, names, and the "Chart only" view |
 | `stars.js` | Star and constellation data (generated, see below) |
 | `plates.js` | Opens each section as a plate, with its own address (`#about`) |
-| `resume.js` | Quick look at the résumé |
+| `pdf-reader.js` | Quick look at the résumé and the project report (any link with `data-pdf`) |
+| `peek.js` | Words that show a captioned picture on hover (`<button class="peek">`) |
+| `images/` | Project cards, hover pictures (`peek-*`) and small icons (`icon-*`), all local |
 | `shared.css`, `plates.css` | Styling |
 | `tools/` | Scripts that generate `stars.js`, `preview.jpg` and the home-screen icon |
 
