@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the plate · Syed Azmat</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Shown by the host for any address that does not exist. It can be opened from any depth
+     (/anything/at/all), so every file is named from the site's root, with a leading slash. -->
+<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/shared.css">
+<style>
+  body {
+    display: grid; place-items: center; min-height: 100dvh; padding: var(--pad); text-align: center;
+    background:
+      radial-gradient(2.2px 2.2px at 12% 22%, rgb(232 230 225 / .7), transparent),
+      radial-gradient(1.6px 1.6px at 27% 71%, rgb(232 230 225 / .5), transparent),
+      radial-gradient(2.2px 2.2px at 41% 14%, rgb(159 208 255 / .6), transparent),
+      radial-gradient(1.6px 1.6px at 58% 83%, rgb(232 230 225 / .45), transparent),
+      radial-gradient(1.6px 1.6px at 66% 31%, rgb(232 230 225 / .55), transparent),
+      radial-gradient(3px 3px at 83% 62%, rgb(232 230 225 / .6), transparent),
+      radial-gradient(1.6px 1.6px at 91% 17%, rgb(159 208 255 / .5), transparent),
+      radial-gradient(1.6px 1.6px at 7% 88%, rgb(232 230 225 / .4), transparent),
+      radial-gradient(60vmax 40vmax at 78% 18%, rgb(var(--accent-rgb) / .055), transparent 70%),
+      radial-gradient(70vmax 50vmax at 12% 85%, rgb(70 100 200 / .07), transparent 70%),
+      var(--bg);
+  }
+  main { max-width: 34rem; }
+  h1 { font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.02em; margin: 1rem 0 1.1rem; }
+  p { font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.6; color: var(--dim); }
+  .readout { margin: 2rem 0; font-size: .68rem; letter-spacing: .2em; color: var(--dim); opacity: .8; }
+  .back { display: inline-block; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--fg);
+    padding-bottom: .35rem; border-bottom: 1px solid rgb(var(--accent-rgb) / .5); transition: color .3s, border-color .3s; }
+  .back:hover { color: var(--accent); border-color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <span class="eyebrow">Error 404</span>
+  <h1>Beyond the plate</h1>
+  <p>Nothing is charted at this address. The link may have a typo, or the page may have moved.</p>
+  <div class="readout" aria-hidden="true">RA --h --m &nbsp; Dec --° --′</div>
+  <a class="back" href="/">← Return to the atlas</a>
+</main>
+</body>
+</html>

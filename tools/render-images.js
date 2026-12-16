@@ -1,5 +1,5 @@
 // Renders the link preview picture (preview.jpg) and the phone home-screen icon (apple-touch-icon.png).
-// Needs Microsoft Edge (or Chrome: change the path below) and an internet connection for the fonts.
+// Needs Microsoft Edge (or Chrome: change the path below).
 //   node tools/render-images.js
 const { spawn } = require('child_process');
 const fs = require('fs');
