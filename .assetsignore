@@ -1,0 +1,9 @@
+# Files that live in the repo but should not be served on the site.
+wrangler.jsonc
+.assetsignore
+.gitignore
+.git
+.claude
+README.md
+NOTES.md
+tools

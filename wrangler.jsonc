@@ -1,0 +1,10 @@
+{
+  // Tells Cloudflare how to serve this folder as a static site.
+  "name": "sidesideangle",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    // Unknown addresses get 404.html (with a real 404 status).
+    "not_found_handling": "404-page"
+  }
+}
