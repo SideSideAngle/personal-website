@@ -10,12 +10,16 @@
 2. **Put the address everywhere:** résumé, LinkedIn, GitHub profile, X bio, email signature.
 3. **Re-check link previews without `?v=2`** in Slack and Discord (they cache; the new tags work with `?v=2`).
    Also LinkedIn Post Inspector and iMessage.
-4. **Google Search Console:** verified, sitemap submitted (2026-12-17). Look back in a week or two for the
-   Pages / indexing report. The verification TXT record in Cloudflare DNS must stay.
-5. **Email (optional, free):** Cloudflare Email Routing, e.g. `hi@sidesideangle.dev` forwarding to Gmail, so the
-   About link is not a personal Gmail address. Update the email link in About if done.
-6. **Domain renewal:** make sure auto-renew is on for `sidesideangle.dev`.
-7. **Phone:** consider dropping the "Chart only" option on phones (it works, but may not be needed there).
+4. **Google Search Console follow-up (check back about 2026-12-19, then again in a week or two).** Verified and
+   sitemap submitted 2026-12-17; it said "processing, check back in a day or so". Look at Indexing → Pages for the
+   home page (fix only if it reports an error; new domains take days to weeks to be indexed), and later at
+   Performance for what people searched. Search for my name occasionally. The verification TXT record in
+   Cloudflare DNS must stay.
+5. **Email routing (optional, free).** Cloudflare → the domain → Email → Email Routing: create e.g.
+   `hi@sidesideangle.dev` forwarding to my Gmail (Cloudflare adds the MX records and asks me to confirm a
+   verification email). It only receives; replies from Gmail still show the Gmail address unless "send as" is set up.
+   Then change the email link in About (top `.links` and bottom `.links.end` in `index.html`) and the résumé.
+6. **Phone:** consider dropping the "Chart only" option on phones (it works, but may not be needed there).
 
 ## How it is hosted
 
@@ -31,7 +35,7 @@
   AI "content signals" comments above `robots.txt`; that is expected.
 - Work locally first (`python -m http.server 8000`), then push. Anything on `main` is live.
 - Lighthouse on the live site (2026-12-17, mobile): Performance 90, Accessibility 100, Best Practices 100, SEO 100.
-- Cloudflare account has two-factor sign-in on.
+- Cloudflare account has two-factor sign-in on. Domain auto-renew is on (checked 2026-12-17).
 
 ## Waiting on pictures (Curiosities)
 
