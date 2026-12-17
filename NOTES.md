@@ -2,30 +2,36 @@
 
 ## Next
 
-- **Projects** (done). GitHub cards are saved in `images/`; the X-ray project has a "Read the report" quick look (`pdf-reader.js`, any link with `data-pdf="Name"`). Could swap the cards for real screenshots or result charts later.
-- **Curiosities.** Replace the placeholders with real one-line facts.
-- Put it online: see "After hosting" below. (Cloudflare account made 2026-12-17; repo is `SideSideAngle/personal-website` on GitHub.)
-
-## After hosting (do in this order)
-
-1. **Deploy.** Cloudflare dashboard → Workers & Pages → create → connect GitHub repo → no build command,
-   output folder `/` (Pages), or a `wrangler.jsonc` with `assets` (Workers). Result: `something.pages.dev` / `.workers.dev`.
-2. **Test the live address.** Home, all four plates, the report viewer (PDF), fonts, hover pictures, a made-up
-   address like `/nope` (should show `404.html`), and a real phone. Run Lighthouse on the live URL.
-3. **Domain.** Buy `sidesideangle.dev` (Cloudflare Registrar sells at cost; `.dev` is HTTPS-only, which is fine).
-   Then Custom domains → add it. HTTPS is automatic. Optionally add `www` redirecting to the bare domain.
-4. **Link-preview tags in `index.html`:** make `og:image` absolute (`https://sidesideangle.dev/preview.jpg`),
-   add `og:url`, `<link rel="canonical">` and the `twitter:*` tags. Then test by pasting the link into
-   LinkedIn Post Inspector, X, Slack and iMessage (they cache, so test after the tags are final).
-5. **`robots.txt`** (allow all, point to the sitemap) and **`sitemap.xml`** (just `/`; plates are `#` routes, not pages).
-6. **Google Search Console:** add the domain, verify with a DNS record (easy since Cloudflare holds the DNS),
-   submit the sitemap. Expect days to weeks before it shows up in search.
-7. **Analytics:** Cloudflare → Analytics → Web Analytics → add the site. No cookies, no banner needed.
-8. **Email (optional, free):** Cloudflare Email Routing, e.g. `hi@sidesideangle.dev` forwarding to Gmail, so the
+1. **Check Web Analytics really counts visitors.** Open the site on a phone using mobile data (not Wi-Fi),
+   then look at Cloudflare → Web Analytics for the last hour, and see if visitors / page views went up by about 1.
+   Give it up to an hour. If nothing shows, the page needs Cloudflare's script snippet added before `</body>`
+   in `index.html` (and `404.html` if 404s should count). A fetch of the page showed no script, so this is unconfirmed.
+   Cloudflare's other "Analytics" tabs (DNS → Analytics, domain Analytics) count every request, bots included.
+2. **Put the address everywhere:** résumé, LinkedIn, GitHub profile, X bio, email signature.
+3. **Re-check link previews without `?v=2`** in Slack and Discord (they cache; the new tags work with `?v=2`).
+   Also LinkedIn Post Inspector and iMessage.
+4. **Google Search Console:** verified, sitemap submitted (2026-12-17). Look back in a week or two for the
+   Pages / indexing report. The verification TXT record in Cloudflare DNS must stay.
+5. **Email (optional, free):** Cloudflare Email Routing, e.g. `hi@sidesideangle.dev` forwarding to Gmail, so the
    About link is not a personal Gmail address. Update the email link in About if done.
-9. **Put the address everywhere:** résumé, LinkedIn, GitHub profile, X bio, email signature.
-10. **Account hygiene:** turn on two-factor sign-in for Cloudflare; turn on auto-renew for the domain.
-11. **Later:** real project thumbnails, remaining Curiosities pictures (below), Photography and Writing plates.
+6. **Domain renewal:** make sure auto-renew is on for `sidesideangle.dev`.
+7. **Phone:** consider dropping the "Chart only" option on phones (it works, but may not be needed there).
+
+## How it is hosted
+
+- Cloudflare Workers (static assets). Repo `SideSideAngle/personal-website`; every push to `main` deploys in about a minute.
+- Config lives in `wrangler.jsonc` (serve this folder, show `404.html` for unknown addresses; deploy command is
+  plain `npx wrangler deploy`) and `.assetsignore` (files in the repo that must not be public: README, NOTES, `tools/`, config).
+  A new file that should stay private belongs in `.assetsignore`.
+- Live at `https://sidesideangle.dev`. The `workers.dev` address and preview URLs are switched off.
+  `www.sidesideangle.dev` redirects (301, path and query kept) to the bare domain: a proxied `www` DNS record
+  (A, `192.0.2.1`, a placeholder) plus a Cloudflare redirect rule. Do not delete either.
+  Plain `http://` is not redirected by Cloudflare (browsers upgrade `.dev` themselves); optional: SSL/TLS → Edge Certificates → Always Use HTTPS.
+- Link-preview tags, canonical address, `robots.txt` and `sitemap.xml` are in. Cloudflare adds its own
+  AI "content signals" comments above `robots.txt`; that is expected.
+- Work locally first (`python -m http.server 8000`), then push. Anything on `main` is live.
+- Lighthouse on the live site (2026-12-17, mobile): Performance 90, Accessibility 100, Best Practices 100, SEO 100.
+- Cloudflare account has two-factor sign-in on.
 
 ## Waiting on pictures (Curiosities)
 
@@ -40,6 +46,7 @@ Hover pictures and small icons are done for what exists in `images/`. Still need
 
 ## Ideas for later
 
+- **Projects:** swap the GitHub cards for real screenshots or result charts.
 - **Words you can touch (About).** Certain words in the text react to the cursor: showing an image,
   or a small animation behind the word that reflects its context or meaning. First pictures in mind: me
   with my high school principal (astronomy class) and my Apex Legends account showing Masters rank.
@@ -49,8 +56,11 @@ Hover pictures and small icons are done for what exists in `images/`. Still need
   Writing at 74% / 28% (phone 73% / 27%), Photography at 61% / 72% (phone 27% / 77%). Writing is meant to be
   Markdown turned into pages by a static generator, one page per piece.
 - Fewer random background dots, so that "every star is real" can be said without a caveat.
+- Plate addresses use `#about`-style routes. Clean paths (`/about`) would need the host to serve the home page
+  for them, which conflicts with the real 404 page, or one real file per plate. Left as is on purpose.
 
 ## Habits
 
 - Commit after each change with a plain message. Check `git status` for anything private before committing.
 - `tools/render-images.js` re-makes `preview.jpg` and `apple-touch-icon.png` after a name or look change.
+- After changing a name or look, remake `preview.jpg`, push, then re-test the link preview (use `?v=N` to skip caches).

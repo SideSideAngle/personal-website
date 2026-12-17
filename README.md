@@ -4,8 +4,8 @@ My personal site, set on a chart of the northern sky: a planisphere of about 960
 constellations, turned to match tonight's sky. Four doorway stars open About, Experience, Projects and
 Curiosities as framed plates over the chart.
 
-Plain HTML, CSS and JavaScript. No build step, no dependencies, no third-party requests (the fonts are
-bundled too).
+Plain HTML, CSS and JavaScript. No build step, no dependencies, no third-party requests from the page
+(the fonts are bundled too). Live at https://sidesideangle.dev.
 
 ## Run it
 
@@ -30,12 +30,21 @@ then open `http://localhost:8000`.
 | `pdf-reader.js` | Quick look at the résumé and the project report (any link with `data-pdf="Name"`) |
 | `peek.js` | Words that show a captioned picture on hover or tap (`<button class="peek">`) |
 | `shared.css`, `plates.css` | Styling |
+| `robots.txt`, `sitemap.xml` | Tell search engines the site is open to them and where the one page is |
+| `wrangler.jsonc`, `.assetsignore` | Hosting setup: serve this folder, show `404.html` for unknown addresses, and keep repo-only files (README, notes, `tools/`) off the public site |
 | `fonts/` | Newsreader and Inter, self-hosted (`fonts.css`, licence in `LICENSE.txt`) |
 | `images/` | Project cards, hover pictures (`peek-*`) and small icons (`icon-*`), all local |
 | `SyedAzmat_Resume.pdf`, `Low-Dose-Angiography-Denoising-Report.pdf` | The documents the site links to |
 | `favicon.svg`, `apple-touch-icon.png`, `preview.jpg` | Tab icon, phone home-screen icon, link-preview picture |
 | `tools/` | Scripts that generate `stars.js`, `preview.jpg` and the home-screen icon |
 | `NOTES.md` | To-do list and ideas |
+
+## Hosting
+
+Hosted on Cloudflare (Workers, static assets) from this GitHub repo. Every push to `main` deploys in about a
+minute, so check changes locally first. A new file that should not be public (notes, scripts) needs a line in
+`.assetsignore`. The link-preview tags in `index.html` use the full `https://sidesideangle.dev/` address
+because the crawlers behind LinkedIn, Slack and Discord need it; change them if the domain ever changes.
 
 ## Regenerating the data and images
 
